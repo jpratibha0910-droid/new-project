@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Delivery — Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Crumpled Crimson Velvet-Paper SVG Filter + Hand-Drawn Accents -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="crumpled-paper-filter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="5" seed="14" result="noise" />
+        <feDiffuseLighting in="noise" lighting-color="#ffccd2" surfaceScale="3.2" result="light">
+          <feDistantLight azimuth="48" elevation="52" />
+        </feDiffuseLighting>
+        <feColorMatrix type="matrix" values="
+          0.35 0 0 0 0.25
+          0 0.08 0 0 0.01
+          0 0 0.1 0 0.02
+          0 0 0 0.55 0" />
+      </filter>
+
+      <g id="sparkle-gold">
+        <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#f7d36a" />
+      </g>
+    </defs>
+  </svg>
+
+  <div class="paper-backdrop" aria-hidden="true">
+    <div class="paper-noise"></div>
+    <div class="paper-vignette"></div>
+    <div class="ambient-sparkles"></div>
+  </div>
+
+  <!-- Live region for passcode & navigation announcements -->
+  <div id="sr-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Persistent Audio Mute/Unmute Toggle -->
+  <button
+    type="button"
+    id="audio-toggle"
+    class="audio-toggle"
+    aria-label="Mute background music"
+    title="Toggle background music"
+  >
+    <svg class="icon-sound-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <svg class="icon-sound-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  </button>
+
+  <!-- Full-Screen Botanical Flower Burst Overlay -->
+  <div id="bloom-overlay" class="bloom-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       PART 1: STARTING EXPERIENCE (Video 2 flow, Video 1 theme)
+       ========================================================= -->
+  <main id="app-root">
+    <!-- Stage 1: Touch the blossom -->
+    <section id="stage-blossom-1" class="stage stage--active" aria-labelledby="touch-title-1">
+      <h1 id="touch-title-1" class="intro-script-title" tabindex="-1" data-config="intro.touchPrompt">
+        Touch the blossom
+      </h1>
+
+      <button
+        type="button"
+        id="blossom-trigger-1"
+        class="blossom-btn blossom-btn--corner"
+        aria-label="Touch the blossom to begin"
+      >
+        <img src="assets/elements/flower-pink.png" alt="" decoding="async">
+      </button>
+    </section>
+
+    <!-- Stage 2: Passcode Screen (2167) -->
+    <section id="stage-passcode" class="stage" hidden aria-labelledby="passcode-heading">
+      <div class="passcode-card">
+        <div class="passcode-emblem" aria-hidden="true">
+          <img src="assets/elements/flower-pink.png" alt="" decoding="async">
+        </div>
+
+        <h1 id="passcode-heading" class="passcode-title" tabindex="-1" data-config="intro.passcodeTitle">
+          For you, my love
+        </h1>
+        <p id="passcode-subtitle" class="passcode-subtitle" data-config="intro.passcodeSubtitle">
+          Enter our secret code
+        </p>
+
+        <div class="pin-dots" id="pin-dots" role="img" aria-label="0 of 4 digits entered">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <p id="passcode-feedback" class="passcode-feedback" role="status" aria-live="polite"></p>
+
+        <div class="keypad" role="group" aria-label="Passcode keypad">
+          <button type="button" class="key-btn" data-digit="1">1</button>
+          <button type="button" class="key-btn" data-digit="2">2</button>
+          <button type="button" class="key-btn" data-digit="3">3</button>
+          <button type="button" class="key-btn" data-digit="4">4</button>
+          <button type="button" class="key-btn" data-digit="5">5</button>
+          <button type="button" class="key-btn" data-digit="6">6</button>
+          <button type="button" class="key-btn" data-digit="7">7</button>
+          <button type="button" class="key-btn" data-digit="8">8</button>
+          <button type="button" class="key-btn" data-digit="9">9</button>
+          <span class="key-spacer" aria-hidden="true"></span>
+          <button type="button" class="key-btn" data-digit="0">0</button>
+          <button type="button" class="key-btn key-btn--back" id="key-backspace" aria-label="Delete last digit">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Second Blossom Bloom -->
+    <section id="stage-blossom-2" class="stage" hidden aria-labelledby="touch-title-2">
+      <div class="center-blossom-wrap">
+        <button
+          type="button"
+          id="blossom-trigger-2"
+          class="blossom-btn blossom-btn--center"
+          aria-labelledby="touch-title-2"
+        >
+          <img src="assets/elements/flower-pink.png" alt="" decoding="async">
+        </button>
+        <h1 id="touch-title-2" class="touch-caps-label" tabindex="-1" data-config="intro.secondTouchPrompt">
+          Touch the blossom
+        </h1>
+      </div>
+    </section>
+
+    <!-- Stage 4: Heartfelt Opener Note (with uploaded watercolor cake) -->
+    <section id="stage-note" class="stage" hidden aria-labelledby="note-heading">
+      <button type="button" class="back-pill" id="back-to-start" aria-label="Replay intro from start">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="note-card-reveal">
+        <div class="cake-emblem" aria-hidden="true">
+          <img src="assets/elements/cake.png" alt="" decoding="async">
+        </div>
+
+        <h1 id="note-heading" class="note-greeting" tabindex="-1" data-config="intro.noteGreeting">
+          Hey Love,
+        </h1>
+        <p class="note-line" data-config="intro.noteBody">
+          I know this isn’t an ordinary birthday gift…
+        </p>
+        <p class="note-line note-line--delay" data-config="intro.noteClosing">
+          But I made this just for you.
+        </p>
+
+        <button type="button" id="enter-scrapbook-btn" class="cream-cta-btn">
+          <span data-config="intro.noteContinueLabel">Open your delivery</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 2: SCRAPBOOK JOURNEY (Video 1 + Uploaded Elements)
+         ========================================================= -->
+    <section id="stage-scrapbook" class="scrapbook" hidden aria-label="Birthday Scrapbook">
+      <button type="button" class="back-pill back-pill--fixed" id="replay-intro-btn" aria-label="Replay intro from start">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <!-- SCENE 1: Special Delivery Envelope (Scroll-driven opening) -->
+      <section id="envelope-stage" class="envelope-stage" aria-labelledby="scrapbook-hero-name">
+        <div class="envelope-sticky">
+          <header class="delivery-header">
+            <p class="delivery-kicker" data-config="envelope.deliveryLabel">SPECIAL DELIVERY FOR</p>
+            <h1 id="scrapbook-hero-name" class="delivery-recipient" tabindex="-1">My Love</h1>
+          </header>
+
+          <div class="envelope-scene">
+            <!-- Uploaded Scrapbook Stickers around Envelope -->
+            <img class="sticker sticker--bow-top-right" src="assets/elements/bow-gingham.png" alt="" aria-hidden="true">
+            <img class="sticker sticker--stars-left" src="assets/elements/stars-trail.png" alt="" aria-hidden="true">
+            <img class="sticker sticker--camera-left" src="assets/elements/camera.png" alt="" aria-hidden="true">
+            <img class="sticker sticker--disco-bottom" src="assets/elements/disco-stars.png" alt="" aria-hidden="true">
+            <img class="sticker sticker--evileye-right" src="assets/elements/evil-eye.png" alt="" aria-hidden="true">
+
+            <div class="cutout-word cutout-word--envelope" aria-hidden="true" id="envelope-cutout">
+              <span>M</span><span>E</span><span>M</span><span>O</span><span>R</span><span>I</span><span>E</span><span>S</span>
+            </div>
+
+            <!-- The Interactive 3D Cream Envelope -->
+            <div class="envelope-shell" id="envelope-shell">
+              <div class="envelope-back"></div>
+              <div class="envelope-inner-lining"></div>
+
+              <!-- Rising Birthday Card inside envelope -->
+              <article class="birthday-card" aria-label="Birthday greeting card">
+                <img class="card-mini-bow" src="assets/elements/bow-gingham.png" alt="" aria-hidden="true">
+                <h2 class="card-heading" data-config="envelope.cardHeading">Happy Birthday</h2>
+                <p class="card-recipient" id="card-recipient-name">My Love</p>
+                <p class="card-subline" data-config="envelope.cardSubline">YOU ARE SO LOVED &amp; CELEBRATED</p>
+              </article>
+
+              <!-- Front pocket triangles -->
+              <div class="envelope-pocket"></div>
+
+              <!-- Hinged top flap + Gold Wax Seal -->
+              <div class="envelope-flap">
+                <div class="envelope-flap-inner"></div>
+              </div>
+
+              <button
+                type="button"
+                id="wax-seal-btn"
+                class="wax-seal"
+                aria-label="Open birthday envelope"
+              >
+                <span class="wax-seal-ring">
+                  <span class="wax-seal-monogram" id="wax-monogram">♡</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue__texts">
+              <span class="scroll-cue__initial" data-config="envelope.scrollToOpen">scroll to open</span>
+              <span class="scroll-cue__opened" data-config="envelope.scrollMore">scroll, there’s more</span>
+            </span>
+            <span class="scroll-cue__arrow">↓</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: "my favourite human" Lined Notecard -->
+      <section class="scrapbook-section section-notecard" id="section-notecard" aria-labelledby="notecard-heading">
+        <div class="notecard-stage reveal-card">
+          <!-- Gold Paperclip holding the top of the notecard -->
+          <img class="notecard-paperclip" src="assets/elements/paperclip.png" alt="" aria-hidden="true">
+          <img class="notecard-flower-tr" src="assets/elements/flower-purple.png" alt="" aria-hidden="true">
+
+          <div class="notecard-paper">
+            <h2 id="notecard-heading" class="notecard-title" data-config="notecard.header">
+              my favourite human
+            </h2>
+
+            <figure class="taped-photo">
+              <span class="washi-tape washi-tape--tl" aria-hidden="true"></span>
+              <span class="washi-tape washi-tape--tr" aria-hidden="true"></span>
+              <span class="washi-tape washi-tape--bl" aria-hidden="true"></span>
+              <span class="washi-tape washi-tape--br" aria-hidden="true"></span>
+              <img id="notecard-photo" src="assets/photo-1.jpg" alt="Warm golden-hour portrait" loading="lazy">
+            </figure>
+
+            <div class="notecard-lines" id="notecard-lines"></div>
+            <p class="notecard-signature" id="notecard-signature" data-config="notecard.signature">
+              love you forever, yours always
+            </p>
+          </div>
+
+          <!-- Floating uploaded elements around notecard -->
+          <svg class="doodle doodle--heart-left" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="30" cy="30" r="24" fill="#d9213a" opacity="0.92" />
+            <path d="M30 24 C30 19, 21 19, 21 25 C21 32, 30 38, 30 38 C30 38, 39 32, 39 25 C39 19, 30 19, 30 24 Z" fill="none" stroke="#fff7ed" stroke-width="2.2" />
+          </svg>
+
+          <svg class="doodle doodle--swirl-bl" viewBox="0 0 110 70" aria-hidden="true">
+            <path d="M12 52 C28 18, 52 14, 54 34 C56 50, 34 48, 42 32 C50 18, 82 22, 96 10" fill="none" stroke="rgba(255,247,237,0.82)" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+
+          <!-- Uploaded kraft mini-envelope sticker on bottom-left -->
+          <img class="mini-envelope-img" src="assets/elements/mini-envelope.png" alt="" aria-hidden="true">
+          <!-- Uploaded star trail cascading along right edge -->
+          <img class="notecard-stars-right" src="assets/elements/stars-trail.png" alt="" aria-hidden="true">
+        </div>
+      </section>
+
+      <!-- SCENE 3: Polaroid Memories Collage -->
+      <section class="scrapbook-section section-polaroids" id="section-polaroids" aria-label="Polaroid Memories">
+        <div class="polaroid-collage reveal-card">
+          <!-- Uploaded "Favorite person ↓" torn paper sticker -->
+          <img class="collage-favorite-sticker" src="assets/elements/favorite-person.png" alt="" aria-hidden="true">
+
+          <figure class="polaroid polaroid--left">
+            <span class="washi-tape washi-tape--gingham" aria-hidden="true"></span>
+            <img class="polaroid-flower-tl" src="assets/elements/flower-blue.png" alt="" aria-hidden="true">
+            <div class="polaroid-frame">
+              <img id="polaroid-photo-left" src="assets/photo-2.jpg" alt="Evening snapshot under warm lights" loading="lazy">
+            </div>
+            <figcaption id="polaroid-caption-left" data-config="polaroids.leftCaption">
+              more nights like this
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid--right">
+            <img class="polaroid-clip-tr" src="assets/elements/paperclip.png" alt="" aria-hidden="true">
+            <svg class="polaroid-heart-overlay" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 24 C40 12, 18 12, 18 28 C18 44, 40 58, 40 58 C40 58, 62 44, 62 28 C62 12, 40 12, 40 24 Z" fill="none" stroke="#f7d683" stroke-width="2.2" opacity="0.88" />
+            </svg>
+            <div class="polaroid-frame">
+              <img id="polaroid-photo-right" src="assets/photo-3.jpg" alt="Playful candid selfie" loading="lazy">
+            </div>
+            <figcaption id="polaroid-caption-right" data-config="polaroids.rightCaption">
+              my favourite chaos
+            </figcaption>
+          </figure>
+
+          <img class="collage-disco" src="assets/elements/disco-stars.png" alt="" aria-hidden="true">
+          <img class="collage-camera" src="assets/elements/camera.png" alt="" aria-hidden="true">
+          <span class="collage-xo" aria-hidden="true" data-config="polaroids.doodleWord">xo</span>
+          <div class="cutout-word cutout-word--collage" aria-hidden="true" id="collage-cutout">
+            <span>M</span><span>E</span><span>M</span><span>O</span><span>R</span><span>I</span><span>E</span><span>S</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: Perforated Postage Stamp Card ("FIRST CLASS LOVE") -->
+      <section class="scrapbook-section section-stamp" id="section-stamp" aria-label="First Class Love Postcard">
+        <div class="stamp-stage reveal-card">
+          <img class="stamp-bow-tl" src="assets/elements/bow-gingham.png" alt="" aria-hidden="true">
+          <img class="stamp-evileye-bl" src="assets/elements/evil-eye.png" alt="" aria-hidden="true">
+          <img class="stamp-flower-tr" src="assets/elements/flower-pink.png" alt="" aria-hidden="true">
+          <img class="stamp-stars-br" src="assets/elements/stars-trail.png" alt="" aria-hidden="true">
+
+          <svg class="stamp-flight-path" viewBox="0 0 140 160" aria-hidden="true">
+            <path d="M40 10 C8 46, 12 108, 52 142" fill="none" stroke="rgba(255,247,237,0.8)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
+            <polygon points="48,134 57,145 43,144" fill="#fff7ed" />
+          </svg>
+
+          <svg class="stamp-hearts-right" viewBox="0 0 70 110" aria-hidden="true">
+            <path d="M36 28 C36 20, 24 20, 24 28 C24 36, 36 43, 36 43 C36 43, 48 36, 48 28 C48 20, 36 20, 36 28 Z" fill="none" stroke="rgba(255,247,237,0.85)" stroke-width="2" />
+            <path d="M22 68 C22 63, 14 63, 14 68 C14 74, 22 79, 22 79 C22 79, 30 74, 30 68 C30 63, 22 63, 22 68 Z" fill="none" stroke="rgba(255,247,237,0.85)" stroke-width="1.8" />
+          </svg>
+
+          <article class="postage-stamp">
+            <div class="postage-stamp-inner">
+              <div class="stamp-meta">
+                <span data-config="stamp.topLeft">SPECIAL DELIVERY</span>
+                <span class="stamp-infinity" data-config="stamp.topRight">∞</span>
+              </div>
+
+              <p class="stamp-message" data-config="stamp.message">
+                to the one who makes every ordinary day feel like a celebration
+              </p>
+
+              <figure class="stamp-photo-wrap">
+                <img id="stamp-photo" src="assets/photo-4.jpg" alt="Birthday cake glowing with candles" loading="lazy">
+              </figure>
+
+              <p class="stamp-footer" data-config="stamp.footer">FIRST CLASS LOVE</p>
+            </div>
+          </article>
+        </div>
+
+        <footer class="scrapbook-footer">
+          <button type="button" id="scroll-top-btn" class="footer-link-btn">
+            Back to envelope ↑
+          </button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" id="footer-replay-btn" class="footer-link-btn">
+            Replay from start ↺
+          </button>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
