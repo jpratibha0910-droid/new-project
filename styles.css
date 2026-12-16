@@ -1168,8 +1168,9 @@ body {
 .taped-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1.05;
   object-fit: cover;
+  object-position: center 54%;
   border-radius: 2px;
 }
 
@@ -1336,6 +1337,7 @@ body {
   width: 100%;
   aspect-ratio: 1 / 1.04;
   object-fit: cover;
+  object-position: center 46%;
 }
 
 .polaroid figcaption {
@@ -1510,8 +1512,9 @@ body {
 .stamp-photo-wrap img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1 / 1.08;
   object-fit: cover;
+  object-position: center 26%;
   border-radius: 6px;
 }
 

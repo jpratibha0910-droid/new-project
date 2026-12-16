@@ -32,7 +32,7 @@ export const BIRTHDAY_CONFIG = {
   notecard: {
     header: "my favourite human",
     photo: "assets/photo-1.jpg",
-    photoAlt: "Warm golden-hour snapshot of two people smiling together",
+    photoAlt: "Two friends smiling together in black t-shirts under warm glowing lights",
     lines: [
       "thank you for every 2am talk,",
       "every inside joke & every hug.",
@@ -44,10 +44,10 @@ export const BIRTHDAY_CONFIG = {
 
   polaroids: {
     leftPhoto: "assets/photo-2.jpg",
-    leftAlt: "Two people smiling together under warm evening lights",
+    leftAlt: "Adorable childhood baby photo in a white polka-dot bear outfit",
     leftCaption: "more nights like this",
     rightPhoto: "assets/photo-3.jpg",
-    rightAlt: "Playful candid snapshot making silly faces together",
+    rightAlt: "Sweet childhood photo wearing a pink striped cap and blue dress",
     rightCaption: "my favourite chaos",
     sideNote: "us, obviously",
     doodleWord: "xo",
@@ -59,7 +59,7 @@ export const BIRTHDAY_CONFIG = {
     topRight: "∞",
     message: "to the one who makes every ordinary day feel like a celebration",
     photo: "assets/photo-4.jpg",
-    photoAlt: "Warm glowing birthday cake with lit candles",
+    photoAlt: "Two best friends smiling brightly together in sunlit school blazers",
     footer: "FIRST CLASS LOVE",
   },
 
